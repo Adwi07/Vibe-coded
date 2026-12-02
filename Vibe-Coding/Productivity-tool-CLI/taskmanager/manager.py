@@ -1,5 +1,5 @@
 """Business logic layer: validation, task operations, and logging."""
-
+import csv
 import logging
 from datetime import datetime
 from pathlib import Path
@@ -202,3 +202,40 @@ class TaskManager:
             "overdue": sum(1 for t in self.tasks if t.is_overdue()),
             "completion_rate": round(done / total * 100, 1) if total else 0.0,
         }
+    def export_csv(self, output_path: str) -> int:
+        """Export all tasks to a CSV file and return the number of exported tasks."""
+        output = Path(output_path)
+
+        output.parent.mkdir(parents=True, exist_ok=True)
+
+        with output.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+
+            writer.writerow([
+                "ID",
+                "Title",
+                "Description",
+                "Priority",
+                "Due Date",
+                "Status",
+            ])
+
+            for task in self.tasks:
+                writer.writerow([
+                    task.id,
+                    task.title,
+                    task.description,
+                    task.priority.value,
+                    task.due_date or "",
+                    task.status.value,
+                ])
+
+        logger.info(
+            "Exported %d task(s) to CSV: %s",
+            len(self.tasks),
+            output,
+        )
+
+        return len(self.tasks)
+
+
