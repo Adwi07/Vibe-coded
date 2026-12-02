@@ -44,6 +44,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("keyword")
 
     sub.add_parser("stats", help="show productivity statistics")
+
+    # CSV export command
+    p = sub.add_parser("export", help="export tasks to CSV")
+    p.add_argument(
+        "-o",
+        "--output",
+        default="tasks.csv",
+        help="output CSV file path (default: tasks.csv)",
+    )
     return parser
 
 
@@ -82,6 +91,12 @@ def _dispatch(manager: TaskManager, args: argparse.Namespace) -> None:
         print(f"[OK] Task #{args.id} deleted.")
     elif cmd == "search":
         print(format_table(manager.search(args.keyword)))
+
+    elif cmd == "export":
+        count = manager.export_csv(args.output)
+        print(
+            f"[OK] Exported {count} task(s) to {args.output}"
+        )
     elif cmd == "stats":
         s = manager.stats()
         print(f"Total: {s['total']}  Done: {s['done']}  Pending: {s['pending']}  "
