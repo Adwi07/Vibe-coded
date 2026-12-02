@@ -179,6 +179,10 @@ INFO is normal operation, WARNING is a user mistake, ERROR is a system failure.
 6. **Test code pasted into `manager.py` by mistake.** The editor showed 15 problems. Fix: reset `manager.py` to the clean version and move the tests into `tests/test_manager.py`.
 7. **Type warning in a test.** Pylance flagged `add_task(None)`, which is intentional bad input. Fix: `# type: ignore[arg-type]` on that line instead of loosening the type hint.
 
+## Development Workflow
+
+This project uses Git branches and Pull Requests for feature development.
+
 ## What I Learned
 - <Rewrite these in your own words: the `except` order matters because `JSONDecodeError` is a subclass of `ValueError`, so the specific handler must come first.>
 - <Writing to a temp file and swapping it in with `os.replace` means a crash mid-write cannot corrupt the real data file, and `finally` guarantees the temp file is cleaned up.>
